@@ -1,0 +1,77 @@
+# ========================================
+# CAOSTOLOGIA - Docker Compose (Homologação)
+# Deploy com Traefik + HTTPS Let's Encrypt
+# ========================================
+
+version: "3.8"
+
+services:
+  caostologia_homolog_app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - NEXT_PUBLIC_APP_URL=https://homolog.caostologia.com.br
+        - NEXT_PUBLIC_APP_NAME=Caostologia
+        - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
+        - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+        - NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=${NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY}
+        - NEXT_PUBLIC_GA_ID=${NEXT_PUBLIC_GA_ID}
+        - NEXT_PUBLIC_RECAPTCHA_SITE_KEY=${NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
+    image: caostologia:homolog
+    container_name: caostologia_homolog_app
+    restart: unless-stopped
+
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_APP_URL=https://homolog.caostologia.com.br
+      - NEXT_PUBLIC_APP_NAME=Caostologia
+      # Supabase
+      - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
+      - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+      # SMTP
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASS=${SMTP_PASS}
+      - EMAIL_FROM=${EMAIL_FROM}
+      - EMAIL_TO=${EMAIL_TO}
+      # Stripe (opcional)
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
+      - NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=${NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY}
+      # Google Analytics
+      - NEXT_PUBLIC_GA_ID=${NEXT_PUBLIC_GA_ID}
+      # reCAPTCHA Enterprise
+      - NEXT_PUBLIC_RECAPTCHA_SITE_KEY=${NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
+      - RECAPTCHA_PROJECT_ID=${RECAPTCHA_PROJECT_ID}
+      - RECAPTCHA_API_KEY=${RECAPTCHA_API_KEY}
+
+    networks:
+      - proxy
+
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=proxy
+
+      # HTTPS
+      - traefik.http.routers.caostologia-homolog.rule=Host(`homolog.caostologia.com.br`)
+      - traefik.http.routers.caostologia-homolog.entrypoints=websecure
+      - traefik.http.routers.caostologia-homolog.tls=true
+      - traefik.http.routers.caostologia-homolog.tls.certresolver=leresolver
+
+      # HTTP -> HTTPS
+      - traefik.http.routers.caostologia-homolog-http.rule=Host(`homolog.caostologia.com.br`)
+      - traefik.http.routers.caostologia-homolog-http.entrypoints=web
+      - traefik.http.routers.caostologia-homolog-http.middlewares=caostologia-homolog-https-redirect
+
+      # Middleware redirect
+      - traefik.http.middlewares.caostologia-homolog-https-redirect.redirectscheme.scheme=https
+
+      # Service
+      - traefik.http.services.caostologia-homolog.loadbalancer.server.port=3000
+
+networks:
+  proxy:
+    external: true

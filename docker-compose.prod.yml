@@ -1,0 +1,115 @@
+# ========================================
+# CAOSTOLOGIA - Docker Compose (Produção)
+# Deploy com Traefik + HTTPS Let's Encrypt
+# Domínios: caostologia.com.br + ochamado.caostologia.com.br
+# ========================================
+
+version: "3.8"
+
+services:
+  caostologia_app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - NEXT_PUBLIC_APP_URL=https://caostologia.com.br
+        - NEXT_PUBLIC_APP_NAME=Caostologia
+        - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
+        - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+        - NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=${NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY}
+        - NEXT_PUBLIC_GA_ID=${NEXT_PUBLIC_GA_ID}
+        - NEXT_PUBLIC_RECAPTCHA_SITE_KEY=${NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
+    image: caostologia:prod
+    container_name: caostologia_app
+    restart: unless-stopped
+
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_APP_URL=https://caostologia.com.br
+      - NEXT_PUBLIC_APP_NAME=Caostologia
+      # Supabase
+      - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
+      - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+      # SMTP
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASS=${SMTP_PASS}
+      - EMAIL_FROM=${EMAIL_FROM}
+      - EMAIL_TO=${EMAIL_TO}
+      # Stripe
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
+      - NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=${NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY}
+      # Google Analytics
+      - NEXT_PUBLIC_GA_ID=${NEXT_PUBLIC_GA_ID}
+      # reCAPTCHA Enterprise
+      - NEXT_PUBLIC_RECAPTCHA_SITE_KEY=${NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
+      - RECAPTCHA_PROJECT_ID=${RECAPTCHA_PROJECT_ID}
+      - RECAPTCHA_API_KEY=${RECAPTCHA_API_KEY}
+
+    networks:
+      - proxy
+
+    labels:
+      # ========================
+      # Traefik Configuration
+      # ========================
+      - traefik.enable=true
+      - traefik.docker.network=proxy
+
+      # -----------------------------------------------
+      # Router 1: Site Principal — caostologia.com.br
+      # -----------------------------------------------
+      # HTTPS
+      - traefik.http.routers.caostologia-main.rule=Host(`caostologia.com.br`) || Host(`www.caostologia.com.br`)
+      - traefik.http.routers.caostologia-main.entrypoints=websecure
+      - traefik.http.routers.caostologia-main.tls=true
+      - traefik.http.routers.caostologia-main.tls.certresolver=leresolver
+      - traefik.http.routers.caostologia-main.service=caostologia-svc
+      - traefik.http.routers.caostologia-main.middlewares=caostologia-www-redirect
+
+      # HTTP -> HTTPS redirect
+      - traefik.http.routers.caostologia-main-http.rule=Host(`caostologia.com.br`) || Host(`www.caostologia.com.br`)
+      - traefik.http.routers.caostologia-main-http.entrypoints=web
+      - traefik.http.routers.caostologia-main-http.middlewares=caostologia-https-redirect
+
+      # www -> sem www redirect
+      - traefik.http.middlewares.caostologia-www-redirect.redirectregex.regex=^https://www\.caostologia\.com\.br/(.*)
+      - traefik.http.middlewares.caostologia-www-redirect.redirectregex.replacement=https://caostologia.com.br/$${1}
+      - traefik.http.middlewares.caostologia-www-redirect.redirectregex.permanent=true
+
+      # -----------------------------------------------
+      # Router 2: Landing Page — ochamado.caostologia.com.br
+      # -----------------------------------------------
+      # HTTPS
+      - traefik.http.routers.caostologia-landing.rule=Host(`ochamado.caostologia.com.br`)
+      - traefik.http.routers.caostologia-landing.entrypoints=websecure
+      - traefik.http.routers.caostologia-landing.tls=true
+      - traefik.http.routers.caostologia-landing.tls.certresolver=leresolver
+      - traefik.http.routers.caostologia-landing.service=caostologia-svc
+      - traefik.http.routers.caostologia-landing.middlewares=caostologia-landing-rewrite
+
+      # HTTP -> HTTPS redirect for landing
+      - traefik.http.routers.caostologia-landing-http.rule=Host(`ochamado.caostologia.com.br`)
+      - traefik.http.routers.caostologia-landing-http.entrypoints=web
+      - traefik.http.routers.caostologia-landing-http.middlewares=caostologia-https-redirect
+
+      # -----------------------------------------------
+      # Middlewares compartilhados
+      # -----------------------------------------------
+      # HTTPS redirect
+      - traefik.http.middlewares.caostologia-https-redirect.redirectscheme.scheme=https
+
+      # Landing page URL rewrite: ochamado.caostologia.com.br -> /landing
+      - traefik.http.middlewares.caostologia-landing-rewrite.addprefix.prefix=/landing
+
+      # -----------------------------------------------
+      # Service
+      # -----------------------------------------------
+      - traefik.http.services.caostologia-svc.loadbalancer.server.port=3000
+
+networks:
+  proxy:
+    external: true

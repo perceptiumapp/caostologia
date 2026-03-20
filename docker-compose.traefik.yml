@@ -1,0 +1,68 @@
+# ========================================
+# TRAEFIK - Reverse Proxy + HTTPS
+# Rodar uma vez no servidor antes do app
+# ========================================
+
+version: "3.8"
+
+services:
+  traefik:
+    image: traefik:v2.11
+    container_name: traefik
+    restart: unless-stopped
+
+    command:
+      # API Dashboard
+      - --api.dashboard=true
+      - --api.insecure=false
+
+      # Providers
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --providers.docker.network=proxy
+
+      # Entrypoints
+      - --entrypoints.web.address=:80
+      - --entrypoints.websecure.address=:443
+
+      # Let's Encrypt HTTPS
+      - --certificatesresolvers.leresolver.acme.httpchallenge=true
+      - --certificatesresolvers.leresolver.acme.httpchallenge.entrypoint=web
+      - --certificatesresolvers.leresolver.acme.email=${ACME_EMAIL:-admin@caostologia.com.br}
+      - --certificatesresolvers.leresolver.acme.storage=/letsencrypt/acme.json
+
+      # Logs
+      - --log.level=INFO
+      - --accesslog=true
+
+    ports:
+      - "80:80"
+      - "443:443"
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - traefik-certificates:/letsencrypt
+
+    networks:
+      - proxy
+
+    labels:
+      # Dashboard (opcional — acessar via traefik.caostologia.com.br)
+      - traefik.enable=true
+      - traefik.http.routers.traefik-dashboard.rule=Host(`traefik.caostologia.com.br`)
+      - traefik.http.routers.traefik-dashboard.entrypoints=websecure
+      - traefik.http.routers.traefik-dashboard.tls=true
+      - traefik.http.routers.traefik-dashboard.tls.certresolver=leresolver
+      - traefik.http.routers.traefik-dashboard.service=api@internal
+      - traefik.http.routers.traefik-dashboard.middlewares=traefik-auth
+
+      # Basic Auth para dashboard (user: admin, pass: trocar)
+      - traefik.http.middlewares.traefik-auth.basicauth.users=admin:$$apr1$$xyz$$TROCAR_HASH_AQUI
+
+volumes:
+  traefik-certificates:
+
+networks:
+  proxy:
+    name: proxy
+    driver: bridge
