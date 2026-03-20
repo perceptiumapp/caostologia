@@ -22,9 +22,9 @@ const fadeIn = {
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, delay: i * 0.12, ease: [0.25, 0.46, 0.45, 0.94] },
+    transition: { duration: 0.6, delay: i * 0.12, ease: [0.25, 0.46, 0.45, 0.94] as const },
   }),
-}
+} as const
 
 const painFadeIn = {
   hidden: (i: number) => ({
@@ -36,9 +36,9 @@ const painFadeIn = {
     opacity: 1,
     x: 0,
     filter: 'blur(0px)',
-    transition: { duration: 0.7, delay: i * 0.15, ease: [0.25, 0.46, 0.45, 0.94] },
+    transition: { duration: 0.7, delay: i * 0.15, ease: [0.25, 0.46, 0.45, 0.94] as const },
   }),
-}
+} as const
 
 const embers = Array.from({ length: 8 }, (_, i) => ({
   left: `${10 + Math.random() * 80}%`,
