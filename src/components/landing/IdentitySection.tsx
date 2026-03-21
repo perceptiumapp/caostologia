@@ -59,7 +59,7 @@ export default function IdentitySection() {
     <section
       id="identificacao"
       className="relative py-20 sm:py-28 md:py-34 overflow-hidden"
-      style={{ backgroundColor: '#050505' }}
+      style={{ background: 'transparent' }}
     >
       {/* Custom keyframe animations */}
       <style jsx>{`

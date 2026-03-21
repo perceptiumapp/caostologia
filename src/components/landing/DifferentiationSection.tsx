@@ -50,7 +50,7 @@ export default function DifferentiationSection() {
   return (
     <section
       className="relative py-20 sm:py-28 md:py-34 overflow-hidden"
-      style={{ backgroundColor: '#050505' }}
+      style={{ background: 'transparent' }}
     >
       <style jsx>{`
         @keyframes energyPulseUp {
@@ -141,11 +141,7 @@ export default function DifferentiationSection() {
         <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-6 sm:gap-0 items-stretch">
           {/* Left: What it is NOT */}
           <motion.div
-            className="holo-card relative p-6 sm:p-8 overflow-hidden"
-            style={{
-              border: '1px solid rgba(243, 234, 216, 0.06)',
-              background: 'rgba(20, 20, 22, 0.5)',
-            }}
+            className="glass-ios holo-card relative p-6 sm:p-8"
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}

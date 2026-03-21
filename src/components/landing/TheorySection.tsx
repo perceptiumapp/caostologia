@@ -77,7 +77,7 @@ export default function TheorySection() {
     <section
       id="metodo"
       className="relative py-20 sm:py-28 md:py-34 overflow-hidden"
-      style={{ backgroundColor: '#0B0B0D' }}
+      style={{ background: 'linear-gradient(180deg, rgba(11,11,13,0.6) 0%, rgba(5,5,6,0.4) 50%, rgba(11,11,13,0.6) 100%)' }}
     >
       {/* Custom keyframe animations */}
       <style jsx>{`

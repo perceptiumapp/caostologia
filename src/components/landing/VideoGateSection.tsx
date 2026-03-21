@@ -47,7 +47,7 @@ export default function VideoGateSection() {
   const isPlaceholder = videoId === 'VIDEO_ID_AQUI'
 
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden" style={{ backgroundColor: '#050505' }}>
+    <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden" style={{ background: 'transparent' }}>
       {/* CSS Animations */}
       <style dangerouslySetInnerHTML={{ __html: `
         @keyframes gateGlowBorder {

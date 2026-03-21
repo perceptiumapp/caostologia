@@ -55,7 +55,7 @@ export default function FaqSection() {
     <section
       ref={sectionRef}
       className="py-24 sm:py-32 relative overflow-hidden"
-      style={{ backgroundColor: '#050505' }}
+      style={{ background: 'transparent' }}
     >
       {/* CSS Keyframes */}
       <style dangerouslySetInnerHTML={{ __html: `

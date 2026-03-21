@@ -62,7 +62,7 @@ export default function LandingPage() {
   }, [])
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#050505' }}>
+    <div className="min-h-screen" style={{ background: 'transparent' }}>
       <VideoGateSection />
       <SectionDivider />
       <div id="hero-section">

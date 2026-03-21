@@ -108,7 +108,7 @@ export default function JourneySection() {
       id="jornada"
       ref={sectionRef}
       className="py-24 sm:py-32 relative overflow-hidden"
-      style={{ backgroundColor: '#050505' }}
+      style={{ background: 'transparent' }}
     >
       <style jsx>{`
         @keyframes scanLine {
@@ -180,17 +180,20 @@ export default function JourneySection() {
         .vault-shimmer {
           animation: shimmerVault 3s ease-in-out infinite;
         }
-        .glass-card {
-          background: rgba(20, 20, 22, 0.6);
-          backdrop-filter: blur(12px);
-          border: 1px solid rgba(198, 161, 91, 0.1);
-          transition: all 0.5s ease;
+        .journey-glass-card {
+          background: linear-gradient(160deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.015) 40%, rgba(198,161,91,0.02) 100%);
+          backdrop-filter: blur(24px);
+          -webkit-backdrop-filter: blur(24px);
+          border: 1px solid rgba(255, 255, 255, 0.06);
+          border-radius: 20px;
+          box-shadow: 0 8px 40px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.05);
+          transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
-        .glass-card:hover {
-          background: rgba(20, 20, 22, 0.8);
-          border-color: rgba(198, 161, 91, 0.25);
-          transform: translateY(-4px);
-          box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(198, 161, 91, 0.05);
+        .journey-glass-card:hover {
+          background: linear-gradient(160deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 40%, rgba(198,161,91,0.04) 100%);
+          border-color: rgba(198, 161, 91, 0.15);
+          transform: translateY(-3px);
+          box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 4px 12px rgba(0,0,0,0.3), 0 0 50px rgba(198,161,91,0.06), inset 0 1px 0 rgba(255,255,255,0.07);
         }
         .particle-h {
           animation: particleDotH 4s linear infinite;
@@ -278,11 +281,11 @@ export default function JourneySection() {
                     delay: 0.3 + index * 0.12,
                     ease: [0.25, 0.46, 0.45, 0.94],
                   }}
-                  className="text-center relative"
+                  className="text-center relative h-full"
                   style={{ opacity: isInView ? opacity : 0 }}
                 >
                   {/* Glassmorphism card */}
-                  <div className={`glass-card rounded-sm p-4 pt-12 relative overflow-hidden ${step.locked ? 'scanline-overlay' : ''}`}>
+                  <div className={`journey-glass-card p-4 pt-12 relative overflow-hidden h-full flex flex-col ${step.locked ? 'scanline-overlay' : ''}`}>
                     {/* Animated step icon */}
                     <div className="relative mx-auto mb-4" style={{ marginTop: '-32px' }}>
                       {step.active ? (

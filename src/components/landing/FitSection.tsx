@@ -29,7 +29,7 @@ export default function FitSection() {
     <section
       ref={sectionRef}
       className="py-24 sm:py-32 relative overflow-hidden"
-      style={{ backgroundColor: '#0B0B0D' }}
+      style={{ background: 'linear-gradient(180deg, rgba(11,11,13,0.6) 0%, rgba(5,5,6,0.4) 50%, rgba(11,11,13,0.6) 100%)' }}
     >
       {/* CSS Keyframes */}
       <style dangerouslySetInnerHTML={{ __html: `
@@ -140,8 +140,7 @@ export default function FitSection() {
             initial={{ opacity: 0, x: -20 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="relative p-8 sm:p-10"
-            style={{ backgroundColor: 'rgba(20, 20, 22, 0.6)' }}
+            className="glass-ios relative p-8 sm:p-10"
           >
             {/* Animated gold border overlay */}
             <div

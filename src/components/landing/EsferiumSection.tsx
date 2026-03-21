@@ -29,7 +29,7 @@ export default function EsferiumSection() {
       id="esferium"
       ref={sectionRef}
       className="py-24 sm:py-32 relative overflow-hidden"
-      style={{ backgroundColor: '#0B0B0D' }}
+      style={{ background: 'linear-gradient(180deg, rgba(11,11,13,0.6) 0%, rgba(5,5,6,0.4) 50%, rgba(11,11,13,0.6) 100%)' }}
     >
       <style jsx>{`
         @keyframes portalRotate {
@@ -183,11 +183,7 @@ export default function EsferiumSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="card-3d relative p-8 sm:p-10 border border-gold-400/20 hover:border-gold-400/40 transition-all duration-700 group"
-            style={{
-              backgroundColor: 'rgba(20, 20, 22, 0.8)',
-              backdropFilter: 'blur(20px)',
-            }}
+            className="glass-ios card-3d relative p-8 sm:p-10 group"
           >
             {/* Top glow line */}
             <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-400/0 group-hover:via-gold-400/50 to-transparent transition-all duration-700" />
@@ -220,11 +216,7 @@ export default function EsferiumSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="card-3d relative p-8 sm:p-10 border border-gold-400/20 hover:border-gold-400/40 transition-all duration-700 group"
-            style={{
-              backgroundColor: 'rgba(20, 20, 22, 0.8)',
-              backdropFilter: 'blur(20px)',
-            }}
+            className="glass-ios card-3d relative p-8 sm:p-10 group"
           >
             <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-400/0 group-hover:via-gold-400/50 to-transparent transition-all duration-700" />
             <div className="absolute inset-0 shadow-inner-gold opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />

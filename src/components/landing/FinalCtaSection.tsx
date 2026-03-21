@@ -19,7 +19,7 @@ export default function FinalCtaSection() {
       id="entrevista"
       ref={sectionRef}
       className="py-28 sm:py-36 relative overflow-hidden border-t border-b border-gold-400/10"
-      style={{ backgroundColor: '#050505' }}
+      style={{ background: 'transparent' }}
     >
       {/* CSS Keyframes */}
       <style dangerouslySetInnerHTML={{ __html: `

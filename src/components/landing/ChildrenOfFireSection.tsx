@@ -21,7 +21,7 @@ export default function ChildrenOfFireSection() {
       id="filhos-do-fogo"
       ref={sectionRef}
       className="py-28 sm:py-36 relative overflow-hidden"
-      style={{ backgroundColor: '#050505' }}
+      style={{ background: 'transparent' }}
     >
       {/* CSS Keyframes */}
       <style dangerouslySetInnerHTML={{ __html: `
