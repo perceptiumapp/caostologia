@@ -71,16 +71,19 @@ export default function ChildrenOfFireSection() {
         }} />
       </div>
 
-      {/* Smoke background effect */}
+      {/* Smoke background effect with teal atmospheric layer */}
       <div className="absolute inset-0 pointer-events-none" style={{
-        background: 'radial-gradient(ellipse at 30% 50%, rgba(198,161,91,0.03) 0%, transparent 50%), radial-gradient(ellipse at 70% 30%, rgba(30,20,10,0.3) 0%, transparent 60%)',
+        background: 'radial-gradient(ellipse at 30% 50%, rgba(198,161,91,0.03) 0%, transparent 50%), radial-gradient(ellipse at 70% 30%, rgba(13, 42, 53, 0.2) 0%, transparent 60%), radial-gradient(ellipse at 50% 80%, rgba(21, 58, 72, 0.1) 0%, transparent 50%)',
         backgroundSize: '200% 200%',
         animation: 'smokeShift 20s ease-in-out infinite',
       }} />
 
-      {/* Atmospheric radial gold glow */}
+      {/* Atmospheric radial gold + teal glow */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-gradient-radial from-gold-400/[0.04] via-gold-600/[0.02] to-transparent rounded-full blur-[60px]" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[600px] rounded-full blur-[80px] pointer-events-none"
+          style={{ background: 'radial-gradient(ellipse, rgba(13, 42, 53, 0.12) 0%, transparent 60%)' }}
+        />
       </div>
 
       {/* Subtle ember gradient at bottom */}

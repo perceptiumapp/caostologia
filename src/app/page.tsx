@@ -89,6 +89,10 @@ export default function Home() {
             />
             <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/60 via-[#0B0B0D]/40 to-[#050505]" />
             <FloatingOrb className="w-[600px] h-[600px] bg-[#C6A15B]/[0.04] blur-[150px] top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2" delay={0} />
+            {/* Teal atmospheric layer — identidade visual do vídeo */}
+            <div className="absolute inset-0" style={{
+              background: 'radial-gradient(ellipse 120% 80% at 50% 70%, rgba(13, 42, 53, 0.18) 0%, transparent 60%)',
+            }} />
           </div>
 
           {/* Particle Field */}
@@ -103,7 +107,7 @@ export default function Home() {
               <div className="relative w-48 h-48 sm:w-64 sm:h-64 md:w-72 md:h-72 mb-10">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/shared/simbolo-gold.png"
+                  src="/logo.png"
                   alt="Símbolo Caostologia"
                   className="w-full h-full object-contain drop-shadow-[0_0_40px_rgba(198,161,91,0.3)]"
                 />
@@ -149,6 +153,11 @@ export default function Home() {
           {/* Top golden line */}
           <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#C6A15B]/40 to-transparent" />
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C6A15B]/20 to-transparent blur-sm" />
+
+          {/* Teal atmospheric mist */}
+          <div className="absolute inset-0 pointer-events-none" style={{
+            background: 'radial-gradient(ellipse 80% 60% at 50% 50%, rgba(13, 42, 53, 0.1) 0%, transparent 70%)',
+          }} />
 
           <FloatingOrb className="w-[500px] h-[500px] bg-[#C6A15B]/[0.02] blur-[140px] top-1/3 right-0" delay={2} />
 
@@ -265,6 +274,11 @@ export default function Home() {
             ══════════════════════════════════════════════════════════ */}
         <section className="py-24 sm:py-32 relative overflow-hidden" style={{ background: 'linear-gradient(180deg, rgba(11,11,13,0.7) 0%, rgba(5,5,6,0.5) 50%, rgba(11,11,13,0.7) 100%)' }}>
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C6A15B]/15 to-transparent" />
+
+          {/* Teal atmospheric glow */}
+          <div className="absolute inset-0 pointer-events-none" style={{
+            background: 'radial-gradient(ellipse 70% 60% at 50% 50%, rgba(13, 42, 53, 0.12) 0%, transparent 60%)',
+          }} />
 
           <FloatingOrb className="w-[600px] h-[600px] bg-[#C6A15B]/[0.03] blur-[160px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" delay={0} />
 

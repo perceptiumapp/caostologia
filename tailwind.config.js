@@ -101,6 +101,21 @@ module.exports = {
           800: '#050505',
           900: '#020202',
         },
+
+        // Azul petróleo/teal atmosférico (extraído do vídeo)
+        abyss: {
+          50: '#B8D4DE',
+          100: '#8ABBC9',
+          200: '#5A9CAE',
+          300: '#3D7A8C',
+          400: '#2A5F6E',
+          500: '#1E4A58',
+          600: '#153A48',
+          700: '#0D2A35',
+          800: '#091E28',
+          900: '#05141C',
+          950: '#030D12',
+        },
       },
 
       fontFamily: {
@@ -173,9 +188,14 @@ module.exports = {
         'gold': '0 0 20px rgba(198, 161, 91, 0.08)',
         'gold-lg': '0 0 40px rgba(198, 161, 91, 0.12)',
         'gold-glow': '0 0 60px rgba(198, 161, 91, 0.15)',
+        'gold-ray': '0 0 80px rgba(198, 161, 91, 0.2), 0 0 160px rgba(198, 161, 91, 0.08)',
         'inner-gold': 'inset 0 0 30px rgba(198, 161, 91, 0.05)',
+        'abyss': '0 0 40px rgba(13, 42, 53, 0.4)',
+        'abyss-glow': '0 0 60px rgba(21, 58, 72, 0.3), 0 0 120px rgba(13, 42, 53, 0.15)',
+        'portal': '0 0 80px rgba(198, 161, 91, 0.12), 0 0 160px rgba(13, 42, 53, 0.2)',
         'dark': '0 4px 24px rgba(0, 0, 0, 0.6)',
         'dark-lg': '0 8px 40px rgba(0, 0, 0, 0.8)',
+        'cinematic': '0 20px 80px rgba(0, 0, 0, 0.9), 0 0 40px rgba(13, 42, 53, 0.15)',
         'subtle': '0 1px 3px rgba(0, 0, 0, 0.3)',
       },
 
@@ -183,6 +203,8 @@ module.exports = {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-gold': 'linear-gradient(135deg, #8A6A2F 0%, #C6A15B 50%, #8A6A2F 100%)',
         'gradient-dark-vertical': 'linear-gradient(180deg, #050505 0%, #141416 50%, #050505 100%)',
+        'gradient-abyss': 'linear-gradient(180deg, #030D12 0%, #0D2A35 50%, #030D12 100%)',
+        'gradient-portal': 'radial-gradient(ellipse at center, rgba(198,161,91,0.08) 0%, rgba(13,42,53,0.15) 40%, transparent 70%)',
         'shimmer': 'linear-gradient(90deg, transparent 0%, rgba(198, 161, 91, 0.06) 50%, transparent 100%)',
       },
 

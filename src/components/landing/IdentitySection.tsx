@@ -99,6 +99,15 @@ export default function IdentitySection() {
         }}
       />
 
+      {/* Teal atmospheric depth */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 80% 60% at 30% 60%, rgba(13, 42, 53, 0.1) 0%, transparent 60%), radial-gradient(ellipse 60% 40% at 70% 30%, rgba(21, 58, 72, 0.06) 0%, transparent 50%)',
+        }}
+      />
+
       {/* Floating ember particles */}
       {embers.map((ember, i) => (
         <div

@@ -103,11 +103,34 @@ export default function EsferiumSection() {
         />
       </div>
 
+      {/* Teal atmospheric layer — identidade do vídeo (portal entre escuridão) */}
+      <div
+        className="absolute inset-0 z-[1] pointer-events-none"
+        style={{
+          background: 'radial-gradient(ellipse 80% 70% at 50% 40%, rgba(13, 42, 53, 0.2) 0%, transparent 70%)',
+        }}
+      />
+
+      {/* Vertical golden ray of light (referência: luz saindo do portal no vídeo) */}
+      <div
+        className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[2px] z-[2] pointer-events-none"
+        style={{
+          background: 'linear-gradient(to bottom, transparent 10%, rgba(198,161,91,0.08) 30%, rgba(198,161,91,0.15) 50%, rgba(198,161,91,0.08) 70%, transparent 90%)',
+          boxShadow: '0 0 40px 8px rgba(198,161,91,0.04), 0 0 80px 16px rgba(198,161,91,0.02)',
+        }}
+      />
+
       {/* Top accent line */}
       <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold-400/60 to-transparent z-10" />
 
-      {/* Ambient glow */}
+      {/* Ambient glow — gold + teal mist */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gold-400/[0.03] blur-[180px] rounded-full pointer-events-none z-[1]" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] pointer-events-none z-[1]"
+        style={{
+          background: 'radial-gradient(ellipse, rgba(13, 42, 53, 0.1) 0%, transparent 60%)',
+          filter: 'blur(60px)',
+        }}
+      />
 
       <div className="w-full max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
         {/* Header with portal ring */}

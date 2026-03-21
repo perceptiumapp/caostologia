@@ -124,6 +124,14 @@ export default function DifferentiationSection() {
         />
       </div>
 
+      {/* Teal atmospheric overlay — identidade do vídeo */}
+      <div
+        className="absolute inset-0 z-[1] pointer-events-none"
+        style={{
+          background: 'radial-gradient(ellipse 80% 60% at 50% 50%, rgba(13, 42, 53, 0.12) 0%, transparent 70%)',
+        }}
+      />
+
       <div className="relative z-10 w-full max-w-[900px] mx-auto px-5 sm:px-6">
         {/* Title */}
         <motion.h2

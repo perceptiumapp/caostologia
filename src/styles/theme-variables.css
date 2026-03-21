@@ -25,6 +25,16 @@
   --color-gold-rgb: 198, 161, 91;
 
   /* ================================================================
+   * AZUL PETRÓLEO / ABYSS — Atmosfera cinematográfica (do vídeo)
+   * ================================================================ */
+  --color-abyss-deep: #030D12;
+  --color-abyss-dark: #091E28;
+  --color-abyss: #0D2A35;
+  --color-abyss-mid: #153A48;
+  --color-abyss-light: #1E4A58;
+  --color-abyss-rgb: 13, 42, 53;
+
+  /* ================================================================
    * NEUTROS — Equilíbrio visual
    * ================================================================ */
   --color-ivory: #F3EAD8;
@@ -187,7 +197,8 @@
   background: linear-gradient(
     145deg,
     rgba(198, 161, 91, 0.08) 0%,
-    rgba(198, 161, 91, 0.03) 50%,
+    rgba(198, 161, 91, 0.03) 30%,
+    rgba(13, 42, 53, 0.04) 60%,
     rgba(255, 255, 255, 0.02) 100%
   );
   backdrop-filter: blur(20px);
@@ -196,6 +207,7 @@
   box-shadow:
     0 8px 32px rgba(0, 0, 0, 0.4),
     0 0 20px rgba(198, 161, 91, 0.05),
+    0 0 15px rgba(13, 42, 53, 0.06),
     inset 0 1px 0 rgba(198, 161, 91, 0.1);
 }
 

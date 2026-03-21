@@ -81,6 +81,10 @@ export default function FitSection() {
         <div className="absolute inset-0" style={{
           background: 'linear-gradient(180deg, #0B0B0D 0%, transparent 20%, transparent 80%, #0B0B0D 100%)'
         }} />
+        {/* Teal atmospheric mist */}
+        <div className="absolute inset-0" style={{
+          background: 'radial-gradient(ellipse 90% 60% at 50% 50%, rgba(13, 42, 53, 0.1) 0%, transparent 70%)'
+        }} />
       </div>
 
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-400/15 to-transparent" />

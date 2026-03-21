@@ -101,12 +101,28 @@ export default function HeroSection() {
           connectDistance={100}
           showConnections={true}
         />
-        {/* Radial gold vignette */}
+        {/* Radial gold + teal atmospheric vignettes */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
               'radial-gradient(ellipse at 50% 30%, rgba(198, 161, 91, 0.04) 0%, transparent 60%)',
+          }}
+        />
+        {/* Teal abyss atmosphere from video identity */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(ellipse 120% 80% at 50% 60%, rgba(13, 42, 53, 0.15) 0%, transparent 60%)',
+          }}
+        />
+        {/* Subtle smoke/mist effect at bottom */}
+        <div
+          className="absolute bottom-0 left-0 right-0 h-[40%] pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(to top, rgba(13, 42, 53, 0.08) 0%, transparent 100%)',
           }}
         />
       </div>

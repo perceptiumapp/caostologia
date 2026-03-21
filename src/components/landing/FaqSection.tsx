@@ -87,6 +87,11 @@ export default function FaqSection() {
         </svg>
       </div>
 
+      {/* Teal atmospheric mist */}
+      <div className="absolute inset-0 pointer-events-none" style={{
+        background: 'radial-gradient(ellipse 70% 50% at 50% 50%, rgba(13, 42, 53, 0.08) 0%, transparent 70%)'
+      }} />
+
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-400/15 to-transparent" />
 
       <div className="w-full max-w-[800px] mx-auto px-5 sm:px-6 relative z-10">

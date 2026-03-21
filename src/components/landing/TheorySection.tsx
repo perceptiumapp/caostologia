@@ -114,6 +114,13 @@ export default function TheorySection() {
           className="absolute inset-0 w-full h-full object-cover"
           style={{ opacity: 0.08, filter: 'grayscale(100%)' }}
         />
+        {/* Teal atmospheric overlay */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: 'radial-gradient(ellipse 90% 70% at 50% 40%, rgba(13, 42, 53, 0.12) 0%, transparent 70%)',
+          }}
+        />
       </div>
 
       {/* Background noise/grain texture overlay */}

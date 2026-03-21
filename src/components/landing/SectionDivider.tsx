@@ -81,12 +81,13 @@ export default function SectionDivider() {
         />
       </motion.div>
 
-      {/* Diamond with rotation and glow */}
+      {/* Diamond with rotation and glow — teal shadow accent */}
       <motion.div
         className="mx-4 w-2.5 h-2.5 border border-gold-400/40 relative"
         style={{
           backgroundColor: 'rgba(198, 161, 91, 0.08)',
           animation: 'diamondRotate 20s linear infinite, diamondGlow 3s ease-in-out infinite',
+          filter: 'drop-shadow(0 0 6px rgba(13, 42, 53, 0.3))',
         }}
         initial={{ opacity: 0, scale: 0 }}
         whileInView={{ opacity: 1, scale: 1 }}

@@ -146,6 +146,11 @@ export default function FinalCtaSection() {
       {/* Ambient glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-radial from-gold-400/[0.04] via-transparent to-transparent rounded-full pointer-events-none" />
 
+      {/* Teal atmospheric abyss layer */}
+      <div className="absolute inset-0 pointer-events-none" style={{
+        background: 'radial-gradient(ellipse 100% 80% at 50% 50%, rgba(13, 42, 53, 0.15) 0%, transparent 60%)',
+      }} />
+
       {/* Subtle gold border glow */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-400/30 to-transparent" />
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-400/30 to-transparent" />

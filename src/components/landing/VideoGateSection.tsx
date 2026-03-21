@@ -77,6 +77,8 @@ export default function VideoGateSection() {
       {/* Background */}
       <div className="absolute inset-0">
         <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at 50% 30%, rgba(198,161,91,0.03) 0%, transparent 60%)' }} />
+        {/* Teal atmospheric depth */}
+        <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 100% 80% at 50% 50%, rgba(13,42,53,0.15) 0%, transparent 65%)' }} />
         <ParticleField
           particleCount={40}
           color="198, 161, 91"
@@ -84,6 +86,29 @@ export default function VideoGateSection() {
           speed={0.15}
           connectDistance={80}
           showConnections={true}
+        />
+      </div>
+
+      {/* ═══ LOGO IMPONENTE — Símbolo sagrado atrás do vídeo ═══ */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-[1]">
+        {/* Outer ambient glow — dourado + teal */}
+        <div className="absolute w-[700px] h-[700px] sm:w-[900px] sm:h-[900px] rounded-full" style={{
+          background: 'radial-gradient(circle, rgba(198,161,91,0.05) 0%, rgba(13,42,53,0.06) 40%, transparent 70%)',
+          filter: 'blur(40px)',
+        }} />
+
+        {/* Logo grande no fundo */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/logo.png"
+          alt=""
+          aria-hidden="true"
+          className="w-[420px] h-[420px] sm:w-[550px] sm:h-[550px] md:w-[680px] md:h-[680px] lg:w-[780px] lg:h-[780px] object-contain select-none"
+          style={{
+            opacity: 0.06,
+            filter: 'drop-shadow(0 0 60px rgba(198,161,91,0.15)) drop-shadow(0 0 120px rgba(198,161,91,0.08))',
+          }}
+          draggable={false}
         />
       </div>
 
