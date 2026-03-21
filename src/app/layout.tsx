@@ -26,7 +26,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
-      <body className="antialiased min-h-screen flex flex-col" style={{ backgroundColor: '#050505' }}>
+      <body className="antialiased min-h-screen flex flex-col">
         <GoogleAnalytics />
         <Header />
         <main className="flex-1">

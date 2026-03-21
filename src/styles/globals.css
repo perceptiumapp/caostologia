@@ -29,13 +29,19 @@
   }
 
   body {
-    @apply bg-primary font-body antialiased;
+    @apply font-body antialiased;
     color: var(--text-primary);
     font-feature-settings: 'kern' 1;
     text-rendering: optimizeLegibility;
     min-height: 100vh;
     overflow-x: hidden;
-    background-color: #050505;
+    background-color: #030304;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(198, 161, 91, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse 60% 40% at 20% 60%, rgba(90, 60, 20, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(198, 161, 91, 0.03) 0%, transparent 50%),
+      linear-gradient(180deg, #050505 0%, #030304 25%, #080709 50%, #050506 75%, #030304 100%);
+    background-attachment: fixed;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -122,26 +128,36 @@
 
   .btn-primary {
     @apply btn px-8 py-3.5;
-    background: transparent;
+    background: linear-gradient(145deg, rgba(198,161,91,0.1) 0%, rgba(198,161,91,0.03) 100%);
     color: var(--color-gold-luminous);
-    border: 1px solid var(--color-gold-luminous);
+    border: 1px solid rgba(198, 161, 91, 0.4);
+    border-radius: 10px;
+    backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 rgba(198, 161, 91, 0.1);
   }
 
   .btn-primary:hover {
-    background: rgba(198, 161, 91, 0.08);
-    box-shadow: 0 0 30px rgba(198, 161, 91, 0.1);
+    background: linear-gradient(145deg, rgba(198,161,91,0.15) 0%, rgba(198,161,91,0.05) 100%);
+    box-shadow:
+      0 0 30px rgba(198, 161, 91, 0.12),
+      inset 0 1px 0 rgba(198, 161, 91, 0.15);
+    border-color: rgba(198, 161, 91, 0.6);
   }
 
   .btn-secondary {
     @apply btn px-8 py-3.5;
-    background: transparent;
+    background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
     color: var(--text-secondary);
-    border: 1px solid rgba(243, 234, 216, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
   }
 
   .btn-secondary:hover {
     color: var(--color-gold-luminous);
     border-color: rgba(198, 161, 91, 0.3);
+    background: linear-gradient(145deg, rgba(198,161,91,0.08) 0%, rgba(198,161,91,0.02) 100%);
   }
 
   .btn-ghost {
@@ -155,26 +171,103 @@
 
   /* Cards */
   .card {
-    @apply p-6 sm:p-8 transition-all duration-500;
-    background: var(--color-graphite);
-    border: 1px solid rgba(198, 161, 91, 0.08);
+    @apply p-6 sm:p-8 backdrop-blur-xl overflow-hidden;
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0.02) 40%,
+      rgba(198, 161, 91, 0.03) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
 
   .card:hover {
     border-color: rgba(198, 161, 91, 0.2);
-    box-shadow: 0 0 40px rgba(198, 161, 91, 0.05);
+    box-shadow:
+      0 16px 48px rgba(0, 0, 0, 0.5),
+      0 0 40px rgba(198, 161, 91, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
   }
 
   .glass-card {
-    @apply backdrop-blur-lg overflow-hidden;
-    background: rgba(20, 20, 22, 0.7);
-    border: 1px solid rgba(198, 161, 91, 0.1);
+    @apply backdrop-blur-xl overflow-hidden;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(255, 255, 255, 0.02) 50%,
+      rgba(198, 161, 91, 0.03) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+  }
+
+  .glass-card:hover {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(255, 255, 255, 0.03) 50%,
+      rgba(198, 161, 91, 0.05) 100%
+    );
+    border-color: rgba(198, 161, 91, 0.15);
+    box-shadow:
+      0 12px 40px rgba(0, 0, 0, 0.5),
+      0 0 30px rgba(198, 161, 91, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.1);
   }
 
   .glass-subtle {
     @apply backdrop-blur-md;
-    background: rgba(20, 20, 22, 0.5);
-    border: 1px solid rgba(198, 161, 91, 0.06);
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.03) 0%,
+      rgba(255, 255, 255, 0.01) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  /* iPhone-style glassmorphism card */
+  .glass-ios {
+    @apply backdrop-blur-2xl overflow-hidden;
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.04) 0%,
+      rgba(255, 255, 255, 0.015) 40%,
+      rgba(198, 161, 91, 0.02) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 20px;
+    box-shadow:
+      0 8px 40px rgba(0, 0, 0, 0.5),
+      0 2px 8px rgba(0, 0, 0, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .glass-ios:hover {
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0.02) 40%,
+      rgba(198, 161, 91, 0.04) 100%
+    );
+    border-color: rgba(198, 161, 91, 0.15);
+    box-shadow:
+      0 20px 60px rgba(0, 0, 0, 0.6),
+      0 4px 12px rgba(0, 0, 0, 0.3),
+      0 0 50px rgba(198, 161, 91, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    transform: translateY(-3px);
   }
 
   /* Inputs */
@@ -343,9 +436,30 @@
   /* Card Egyptian (compatibility) */
   .card-egyptian {
     position: relative;
-    background: var(--color-graphite);
-    border: 1px solid rgba(198, 161, 91, 0.15);
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0.02) 40%,
+      rgba(198, 161, 91, 0.03) 100%
+    );
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
     padding: 2rem;
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .card-egyptian:hover {
+    border-color: rgba(198, 161, 91, 0.2);
+    box-shadow:
+      0 16px 48px rgba(0, 0, 0, 0.5),
+      0 0 30px rgba(198, 161, 91, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
   }
 }
 

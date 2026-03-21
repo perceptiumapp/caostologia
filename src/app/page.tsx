@@ -71,7 +71,7 @@ export default function Home() {
   return (
     <PageTransition enableGlow={false}>
       <NoiseOverlay opacity={0.025} />
-      <div className="min-h-screen" style={{ backgroundColor: '#050505' }}>
+      <div className="min-h-screen" style={{ background: 'transparent' }}>
 
         {/* ══════════════════════════════════════════════════════════
             SECTION 1 — HERO
@@ -126,13 +126,14 @@ export default function Home() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link
                   href="/a-ordem"
-                  className="group relative px-10 py-4 bg-[#C6A15B] text-[#050505] text-xs font-sans font-bold tracking-[0.2em] uppercase overflow-hidden transition-all duration-500 hover:bg-[#D4B06A] hover:shadow-[0_0_40px_rgba(198,161,91,0.3)]"
+                  className="group relative px-10 py-4 bg-[#C6A15B] text-[#050505] text-xs font-sans font-bold tracking-[0.2em] uppercase overflow-hidden transition-all duration-500 hover:bg-[#D4B06A] hover:shadow-[0_0_40px_rgba(198,161,91,0.3)] rounded-lg"
                 >
                   <span className="relative z-10">Conhecer a Ordem</span>
                 </Link>
                 <Link
                   href="/filiacao"
-                  className="px-10 py-4 text-xs font-sans font-medium tracking-[0.2em] uppercase text-[#F3EAD8] border border-[#F3EAD8]/30 hover:border-[#C6A15B] hover:text-[#C6A15B] transition-all duration-500"
+                  className="px-10 py-4 text-xs font-sans font-medium tracking-[0.2em] uppercase text-[#F3EAD8] border border-[#F3EAD8]/20 hover:border-[#C6A15B] hover:text-[#C6A15B] transition-all duration-500 rounded-lg backdrop-blur-xl"
+                  style={{ background: 'linear-gradient(145deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%)' }}
                 >
                   Iniciar Jornada
                 </Link>
@@ -144,9 +145,10 @@ export default function Home() {
         {/* ══════════════════════════════════════════════════════════
             SECTION 2 — UMA FILOSOFIA PARA TEMPOS DE RUPTURA
             ══════════════════════════════════════════════════════════ */}
-        <section className="py-24 sm:py-32 relative overflow-hidden" style={{ backgroundColor: '#0B0B0D' }}>
+        <section className="py-24 sm:py-32 relative overflow-hidden" style={{ background: 'linear-gradient(180deg, rgba(11,11,13,0.8) 0%, rgba(8,7,9,0.6) 50%, rgba(11,11,13,0.8) 100%)' }}>
           {/* Top golden line */}
-          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#C6A15B]/60 to-transparent" />
+          <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#C6A15B]/40 to-transparent" />
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C6A15B]/20 to-transparent blur-sm" />
 
           <FloatingOrb className="w-[500px] h-[500px] bg-[#C6A15B]/[0.02] blur-[140px] top-1/3 right-0" delay={2} />
 
@@ -164,24 +166,26 @@ export default function Home() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {pilares.map((pilar, index) => (
                 <AnimatedContainer key={pilar.top} delay={0.1 * index} direction="up">
-                  <div className="relative p-8 border border-[#C6A15B]/20 group hover:border-[#C6A15B]/50 transition-all duration-700 h-full text-center" style={{ backgroundColor: '#141416' }}>
+                  <div className="glass-ios relative p-8 group h-full text-center">
                     {/* Top glow on hover */}
-                    <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C6A15B]/0 group-hover:via-[#C6A15B]/50 to-transparent transition-all duration-700" />
+                    <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C6A15B]/0 group-hover:via-[#C6A15B]/40 to-transparent transition-all duration-700" />
+                    {/* Subtle inner radial glow */}
+                    <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" style={{ background: 'radial-gradient(ellipse at 50% 0%, rgba(198, 161, 91, 0.08) 0%, transparent 60%)' }} />
 
                     {pilar.icon && (
-                      <Diamond className="w-4 h-4 text-[#C6A15B]/50 mx-auto mb-3" strokeWidth={1.5} />
+                      <Diamond className="w-4 h-4 text-[#C6A15B]/60 mx-auto mb-3 drop-shadow-[0_0_6px_rgba(198,161,91,0.3)]" strokeWidth={1.5} />
                     )}
 
-                    <h3 className="font-display text-xl sm:text-2xl text-[#C6A15B] font-light uppercase tracking-wider mb-1">
+                    <h3 className="font-display text-xl sm:text-2xl text-[#C6A15B] font-light uppercase tracking-wider mb-1 relative z-10">
                       {pilar.top}
                     </h3>
-                    <h4 className="font-display text-lg sm:text-xl text-[#F3EAD8] font-light uppercase tracking-wider mb-6">
+                    <h4 className="font-display text-lg sm:text-xl text-[#F3EAD8] font-light uppercase tracking-wider mb-6 relative z-10">
                       {pilar.bottom}
                     </h4>
 
-                    <div className="w-8 h-px bg-[#C6A15B]/30 mx-auto mb-6" />
+                    <div className="w-8 h-px bg-gradient-to-r from-transparent via-[#C6A15B]/40 to-transparent mx-auto mb-6" />
 
-                    <p className="text-sm text-[#A7A29A]/70 leading-relaxed">
+                    <p className="text-sm text-[#A7A29A]/80 leading-relaxed relative z-10">
                       {pilar.text}
                     </p>
                   </div>
@@ -194,7 +198,7 @@ export default function Home() {
         {/* ══════════════════════════════════════════════════════════
             SECTION 3 — A JORNADA
             ══════════════════════════════════════════════════════════ */}
-        <section className="py-24 sm:py-32 relative overflow-hidden" style={{ backgroundColor: '#050505' }}>
+        <section className="py-24 sm:py-32 relative overflow-hidden" style={{ background: 'transparent' }}>
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C6A15B]/15 to-transparent" />
 
           <div className="w-full max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
@@ -259,7 +263,7 @@ export default function Home() {
         {/* ══════════════════════════════════════════════════════════
             SECTION 4 — QUOTE FINAL
             ══════════════════════════════════════════════════════════ */}
-        <section className="py-24 sm:py-32 relative overflow-hidden" style={{ backgroundColor: '#0B0B0D' }}>
+        <section className="py-24 sm:py-32 relative overflow-hidden" style={{ background: 'linear-gradient(180deg, rgba(11,11,13,0.7) 0%, rgba(5,5,6,0.5) 50%, rgba(11,11,13,0.7) 100%)' }}>
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C6A15B]/15 to-transparent" />
 
           <FloatingOrb className="w-[600px] h-[600px] bg-[#C6A15B]/[0.03] blur-[160px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" delay={0} />
@@ -278,10 +282,12 @@ export default function Home() {
             <AnimatedContainer delay={0.4} direction="up">
               <Link
                 href="/filiacao"
-                className="group relative inline-flex items-center gap-3 px-12 py-5 border border-[#C6A15B] text-[#C6A15B] text-xs font-sans font-medium tracking-[0.2em] uppercase overflow-hidden transition-all duration-500 hover:shadow-[0_0_60px_rgba(198,161,91,0.2)]"
+                className="group relative inline-flex items-center gap-3 px-12 py-5 border border-[#C6A15B]/60 text-[#C6A15B] text-xs font-sans font-medium tracking-[0.2em] uppercase overflow-hidden transition-all duration-500 hover:shadow-[0_0_60px_rgba(198,161,91,0.15)] backdrop-blur-xl rounded-lg hover:border-[#C6A15B]"
+                style={{ background: 'linear-gradient(145deg, rgba(198,161,91,0.08) 0%, rgba(198,161,91,0.02) 100%)' }}
               >
                 <span className="relative z-10">Iniciar Jornada</span>
-                <div className="absolute inset-0 bg-[#C6A15B]/0 group-hover:bg-[#C6A15B]/10 transition-all duration-500" />
+                <div className="absolute inset-0 bg-[#C6A15B]/0 group-hover:bg-[#C6A15B]/10 transition-all duration-500 rounded-lg" />
+                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#C6A15B]/20 to-transparent" />
               </Link>
             </AnimatedContainer>
           </div>

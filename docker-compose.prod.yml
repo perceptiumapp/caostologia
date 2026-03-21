@@ -66,7 +66,7 @@ services:
       - traefik.http.routers.caostologia-main.rule=Host(`caostologia.com.br`) || Host(`www.caostologia.com.br`)
       - traefik.http.routers.caostologia-main.entrypoints=websecure
       - traefik.http.routers.caostologia-main.tls=true
-      - traefik.http.routers.caostologia-main.tls.certresolver=leresolver
+      - traefik.http.routers.caostologia-main.tls.certresolver=le
       - traefik.http.routers.caostologia-main.service=caostologia-svc
       - traefik.http.routers.caostologia-main.middlewares=caostologia-www-redirect
 
@@ -87,7 +87,7 @@ services:
       - traefik.http.routers.caostologia-landing.rule=Host(`ochamado.caostologia.com.br`)
       - traefik.http.routers.caostologia-landing.entrypoints=websecure
       - traefik.http.routers.caostologia-landing.tls=true
-      - traefik.http.routers.caostologia-landing.tls.certresolver=leresolver
+      - traefik.http.routers.caostologia-landing.tls.certresolver=le
       - traefik.http.routers.caostologia-landing.service=caostologia-svc
       - traefik.http.routers.caostologia-landing.middlewares=caostologia-landing-rewrite
 

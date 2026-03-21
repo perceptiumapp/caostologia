@@ -169,15 +169,34 @@
 
 /* Glass */
 .glass {
-  background: rgba(20, 20, 22, 0.6);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(198, 161, 91, 0.1);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.02) 40%,
+    rgba(198, 161, 91, 0.03) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .glass-gold {
-  background: rgba(198, 161, 91, 0.05);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(198, 161, 91, 0.12);
+  background: linear-gradient(
+    145deg,
+    rgba(198, 161, 91, 0.08) 0%,
+    rgba(198, 161, 91, 0.03) 50%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(198, 161, 91, 0.15);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(198, 161, 91, 0.05),
+    inset 0 1px 0 rgba(198, 161, 91, 0.1);
 }
 
 /* Borders */
